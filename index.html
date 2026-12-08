@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkinFight</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #090b12;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 24px 18px;
+  background: #121725;
+  border-bottom: 1px solid #292e3d;
+}
+
+h1 { color: #ff424f; margin: 0; }
+
+.balance {
+  margin-top: 12px;
+  color: #ffd36a;
+  font-size: 18px;
+}
+
+main { padding: 18px; }
+
+.case {
+  background: #171d2b;
+  border: 1px solid #343c50;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.case h2 { color: #ff5360; }
+
+.case-icon {
+  font-size: 65px;
+  margin: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #ff394b;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+button:disabled { opacity: .5; }
+
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #202a3c;
+  border-radius: 12px;
+  text-align: center;
+  display: none;
+}
+
+.inventory {
+  margin-top: 25px;
+  padding: 15px;
+  background: #151b28;
+  border-radius: 12px;
+}
+
+.skin {
+  padding: 12px;
+  border-bottom: 1px solid #303747;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚔ SKINFIGHT</h1>
+  <div class="balance">
+    Balans: <span id="balance">1000</span> SF
+  </div>
+</header>
+
+<main>
+
+<div class="case">
+  <h2>🔥 CS2 CLASSIC CASE</h2>
+  <div class="case-icon">📦</div>
+  <p>Case narxi: 100 SF</p>
+
+  <button id="openBtn" onclick="openCase()">
+    CASE OCHISH
+  </button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<div class="inventory">
+  <h3>🎒 INVENTAR</h3>
+  <div id="inventory">Hozircha skin yo‘q</div>
+</div>
+
+</main>
+
+<script>
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+let balance = 1000;
+let skins = [];
+
+const skinList = [
+  "AK-47 | Redline",
+  "AWP | Asiimov",
+  "M4A4 | Howl",
+  "AWP | Dragon Lore",
+  "Glock-18 | Fade",
+  "AK-47 | Neon Rider",
+  "USP-S | Kill Confirmed",
+  "M4A1-S | Printstream"
+];
+
+function openCase() {
+  if (balance < 100) {
+    alert("Balans yetarli emas!");
+    return;
+  }
+
+  const btn = document.getElementById("openBtn");
+  const result = document.getElementById("result");
+
+  balance -= 100;
+  document.getElementById("balance").textContent = balance;
+
+  btn.disabled = true;
+  btn.textContent = "OCHILMOQDA...";
+
+  result.style.display = "block";
+  result.textContent = "🎲 Skin tanlanmoqda...";
+
+  setTimeout(() => {
+    const skin = skinList[
+      Math.floor(Math.random() * skinList.length)
+    ];
+
+    skins.push(skin);
+
+    result.textContent = "🎉 SIZ YUTDINGIZ! " + skin;
+
+    const inventory = document.getElementById("inventory");
+    inventory.replaceChildren();
+
+    skins.forEach(s => {
+      const item = document.createElement("div");
+      item.className = "skin";
+      item.textContent = "🔫 " + s;
+      inventory.appendChild(item);
+    });
+
+    btn.disabled = false;
+    btn.textContent = "YANA OCHISH";
+
+  }, 1800);
+}
+</script>
+
+</body>
+</html>
